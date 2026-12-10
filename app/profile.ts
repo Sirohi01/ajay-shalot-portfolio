@@ -19,21 +19,24 @@ export const highlights = [
 export const strengths = [
   {
     icon: ClipboardList,
+    id: "planning",
     title: "Planning & follow-through",
     image: "/planning-workspace.webp",
-    description: "Carry work from campaign planning to delivery, with clear priorities and consistent follow-up.",
+    description: "At Design House India, I managed campaigns that generated over 500 leads a month. I followed the numbers across the website and social channels to see where enquiries came from.",
   },
   {
     icon: MessagesSquare,
+    id: "communication",
     title: "Stakeholder communication",
     image: "/stakeholder-discussion.webp",
-    description: "Listen to customer requirements, clarify next steps and keep enquiries moving through the sales process.",
+    description: "In real estate sales, I listened to what buyers wanted, qualified property enquiries and kept in touch as their requirements became clearer.",
   },
   {
     icon: ChartNoAxesCombined,
+    id: "reporting",
     title: "Reporting & analysis",
     image: "/reporting-workspace.webp",
-    description: "Track leads, traffic and engagement to show what changed and help teams decide where to focus next.",
+    description: "At Ginirex, I tracked keyword positions alongside organic traffic. In six months, traffic doubled and more than 15 keywords reached the top ten.",
   },
 ];
 

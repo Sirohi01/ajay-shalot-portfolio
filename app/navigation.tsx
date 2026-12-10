@@ -12,8 +12,38 @@ const links = [
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
+  const [currentSection, setCurrentSection] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sections = links.map(({ href }) => document.querySelector<HTMLElement>(href));
+    let frame = 0;
+
+    function updateSection() {
+      frame = 0;
+      const readingLine = (header.current?.offsetHeight ?? 64) + window.innerHeight * .25;
+      let current = "";
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top <= readingLine) current = "#" + section.id;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = "#contact";
+      setCurrentSection(current);
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateSection);
+    }
+
+    updateSection();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -59,7 +89,7 @@ export default function Navigation() {
         </button>
         <nav id="site-navigation" aria-label="Main navigation" className={`navigation ${open ? "is-open" : ""}`}>
           {links.map(({ href, label }) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+            <a key={href} href={href} aria-current={currentSection === href ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>
           ))}
         </nav>
       </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ChevronUp, GraduationCap, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ChevronDown, ChevronUp, GraduationCap, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Navigation from "./navigation";
 import { experience, highlights, profile, strengths, tools } from "./profile";
 
@@ -10,25 +10,23 @@ export default function Portfolio() {
       <Navigation />
       <main id="main-content" tabIndex={-1}>
         <section className="hero" id="top" aria-labelledby="hero-title">
+          <div className="hero-portrait">
+            <Image src="/ajay-shalot-office.webp" alt="Ajay Shalot in a navy jacket by an office window" width={1440} height={960} preload />
+          </div>
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow hero-eyebrow">{profile.targetRole} candidate</p>
+              <p className="hero-location"><MapPin size={16} aria-hidden="true" /> {profile.location}</p>
               <h1 id="hero-title"><span>Ajay</span>{" "}<em>Shalot</em></h1>
+              <p className="hero-role">{profile.targetRole} candidate</p>
               <p className="hero-intro">
-                I bring experience in campaign execution, performance reporting and customer follow-up
-                to executive coordination and day-to-day operations.
+                I plan campaigns, track results and follow up with customers.
+                I’m bringing that experience to executive coordination.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#experience">View experience</a>
                 <a className="button button-outline" href="#contact">Get in touch</a>
               </div>
             </div>
-            <figure className="hero-portrait">
-              <div className="portrait-image">
-                <Image src="/ajay-shalot-executive.webp" alt="Professional portrait of Ajay Shalot" fill preload />
-              </div>
-              <figcaption className="portrait-location"><MapPin size={16} aria-hidden="true" /> {profile.location}</figcaption>
-            </figure>
           </div>
         </section>
 
@@ -45,31 +43,33 @@ export default function Portfolio() {
 
         <section className="section profile-section" id="about" aria-labelledby="about-title">
           <div className="shell">
-            <div className="section-intro section-rule">
+            <div className="section-intro">
               <div>
                 <p className="eyebrow">Profile</p>
-                <h2 id="about-title">What I bring to the role</h2>
+                <h2 id="about-title">How I work</h2>
               </div>
               <p className="body-copy">
-                Digital marketing taught me to plan campaigns and make results easy to understand.
-                In real estate sales, I learned to qualify enquiries and keep track of next steps.
-                I want to apply those skills to supporting leadership and coordinating work across teams.
+                In marketing, I learned to spot what moved a campaign forward. In real estate,
+                it was often a conversation that made the difference. Both taught me to keep the next step clear.
               </p>
             </div>
-            <div className="strength-grid">
-              {strengths.map(({ icon: Icon, title, description, image }) => (
-                <article className="strength-card" key={title}>
-                  <div className="strength-image"><Image src={image} alt="" fill /></div>
-                  <div className="strength-copy">
-                    <div className="strength-heading">
-                      <Icon size={20} aria-hidden="true" />
-                      <h3>{title}</h3>
-                    </div>
-                    <p>{description}</p>
+            <fieldset className="strengths">
+              <legend className="sr-only">Explore professional strengths</legend>
+              {strengths.map(({ id, icon: Icon, title, description, image }, index) => (
+                <div className="strength-choice" key={id}>
+                  <input type="radio" className="sr-only" name="strength" id={id} defaultChecked={index === 0} aria-describedby={`${id}-description`} />
+                  <label htmlFor={id}>
+                    <span className="strength-icon"><Icon size={20} aria-hidden="true" /></span>
+                    {title}
+                    <ChevronDown className="strength-chevron" size={18} aria-hidden="true" />
+                  </label>
+                  <p id={`${id}-description`} className="strength-description">{description}</p>
+                  <div className="strength-photo">
+                    <Image src={image} alt="" width={800} height={533} />
                   </div>
-                </article>
+                </div>
               ))}
-            </div>
+            </fieldset>
           </div>
         </section>
 
@@ -82,7 +82,7 @@ export default function Portfolio() {
                 <p className="body-copy mt-3 max-w-sm">Work across lead generation, organic search and real estate sales.</p>
               </div>
               <div className="experience-image">
-                <Image src="/conference-room.webp" alt="" fill />
+                <Image src="/conference-room.webp" alt="" width={800} height={1000} />
               </div>
             </div>
             <ol className="timeline" role="list">
