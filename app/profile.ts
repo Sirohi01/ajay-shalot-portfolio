@@ -22,7 +22,7 @@ export const strengths = [
     id: "planning",
     title: "Planning & follow-through",
     image: "/planning-workspace.webp",
-    description: "At Design House India, I managed campaigns that generated over 500 leads a month. I followed the numbers across the website and social channels to see where enquiries came from.",
+    description: "At Design House India, I managed campaigns that generated 500+ leads a month. I tracked website traffic and social engagement alongside lead volume.",
   },
   {
     icon: MessagesSquare,
@@ -36,7 +36,7 @@ export const strengths = [
     id: "reporting",
     title: "Reporting & analysis",
     image: "/reporting-workspace.webp",
-    description: "At Ginirex, I tracked keyword positions alongside organic traffic. In six months, traffic doubled and more than 15 keywords reached the top ten.",
+    description: "At Ginirex, I tracked keyword positions alongside organic traffic. Organic traffic doubled in six months, and 15+ keywords reached the top ten.",
   },
 ];
 

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ChevronDown, ChevronUp, GraduationCap, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ChevronUp, GraduationCap, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Navigation from "./navigation";
 import { experience, highlights, profile, strengths, tools } from "./profile";
 
@@ -61,7 +61,7 @@ export default function Portfolio() {
                   <label htmlFor={id}>
                     <span className="strength-icon"><Icon size={20} aria-hidden="true" /></span>
                     {title}
-                    <ChevronDown className="strength-chevron" size={18} aria-hidden="true" />
+                    <span className="strength-indicator" aria-hidden="true" />
                   </label>
                   <p id={`${id}-description`} className="strength-description">{description}</p>
                   <div className="strength-photo">
